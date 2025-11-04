@@ -28,7 +28,6 @@ export default async function Home() {
   let incidents: Incident[] = [];
   try {
     incidents = await getIncidents();
-    console.log(incidents);
   } catch (error) {
     return (
       <div className="text-red-600 font-bold">

@@ -16,10 +16,7 @@ async function getKnowledgeById(id: string): Promise<Knowledge> {
       cache: "no-store",
     }
   );
-  console.log(res);
-  console.log("SN_URL:", process.env.SN_URL);
-  console.log("SN_PASS:", process.env.PASS);
-  console.log(auth);
+
   if (!res.ok) {
     throw new Error("Errore nel recupero degli incidenti");
   }

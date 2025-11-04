@@ -30,8 +30,6 @@ export default async function KnowledgePage() {
   try {
     const result = await getKnowledge();
     knowledge = Object.values(result);
-
-    console.log(Object.values(knowledge));
   } catch (error) {
     return (
       <div className="text-red-600 font-bold">
