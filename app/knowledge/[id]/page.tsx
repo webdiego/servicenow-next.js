@@ -1,19 +1,25 @@
 import React from "react";
 import { Knowledge } from "@/app/types/knowledge";
+const auth = Buffer.from(
+  `${process.env.SN_USER}:${process.env.SN_PASS}`
+).toString("base64");
 
 async function getKnowledgeById(id: string): Promise<Knowledge> {
   const res = await fetch(
-    `https://dev313524.service-now.com/api/now/table/kb_knowledge/${id}`,
+    `${process.env.SN_URL}/api/now/table/kb_knowledge/${id}`,
     {
       method: "GET",
       headers: {
-        Authorization: `Basic ${process.env.SN_AUTH}`,
+        Authorization: `Basic ${auth}`,
         "Content-Type": "application/json",
       },
       cache: "no-store",
     }
   );
-
+  console.log(res);
+  console.log("SN_URL:", process.env.SN_URL);
+  console.log("SN_PASS:", process.env.PASS);
+  console.log(auth);
   if (!res.ok) {
     throw new Error("Errore nel recupero degli incidenti");
   }

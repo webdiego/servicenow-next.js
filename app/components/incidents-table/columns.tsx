@@ -19,13 +19,13 @@ import { Incident } from "@/app/types/incident";
 //     resolved_by: '',
 //     sys_updated_by: 'admin',
 //     opened_by: {
-//       link: 'https://dev313524.service-now.com/api/now/table/sys_user/6816f79cc0a8016401c5a33be04be441',
+//       link: '{process.env.SN_URL}/api/now/table/sys_user/6816f79cc0a8016401c5a33be04be441',
 //       value: '6816f79cc0a8016401c5a33be04be441'
 //     },
 //     user_input: '',
 //     sys_created_on: '2018-10-17 05:48:24',
 //     sys_domain: {
-//       link: 'https://dev313524.service-now.com/api/now/table/sys_user_group/global',
+//       link: '{process.env.SN_URL}/api/now/table/sys_user_group/global',
 //       value: 'global'
 //     },
 //     state: '1',
@@ -53,7 +53,7 @@ import { Incident } from "@/app/types/incident";
 //     group_list: '',
 //     work_end: '',
 //     caller_id: {
-//       link: 'https://dev313524.service-now.com/api/now/table/sys_user/77ad8176731313005754660c4cf6a7de',
+//       link: '{process.env.SN_URL}/api/now/table/sys_user/77ad8176731313005754660c4cf6a7de',
 //       value: '77ad8176731313005754660c4cf6a7de'
 //     },
 //     reopened_time: '',
@@ -82,7 +82,7 @@ import { Incident } from "@/app/types/incident";
 //     closed_by: '',
 //     follow_up: '',
 //     parent_incident: {
-//       link: 'https://dev313524.service-now.com/api/now/table/incident/f12ca184735123002728660c4cf6a7ef',
+//       link: '{process.env.SN_URL}/api/now/table/incident/f12ca184735123002728660c4cf6a7ef',
 //       value: 'f12ca184735123002728660c4cf6a7ef'
 //     },
 //     sys_id: 'ff4c21c4735123002728660c4cf6a758',

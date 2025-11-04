@@ -3,19 +3,18 @@ import { DataTable } from "./components/incidents-table/data-table";
 import { columns } from "./components/incidents-table/columns";
 import CreateIncident from "./components/CreateIncident";
 import { StateChart } from "./components/charts/stateChart";
-
+const auth = Buffer.from(
+  `${process.env.SN_USER}:${process.env.SN_PASS}`
+).toString("base64");
 async function getIncidents(): Promise<Incident[]> {
-  const res = await fetch(
-    "https://dev313524.service-now.com/api/now/table/incident",
-    {
-      method: "GET",
-      headers: {
-        Authorization: `Basic ${process.env.SN_AUTH}`,
-        "Content-Type": "application/json",
-      },
-      cache: "no-store",
-    }
-  );
+  const res = await fetch(`${process.env.SN_URL}/api/now/table/incident`, {
+    method: "GET",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
 
   if (!res.ok) {
     throw new Error("Errore nel recupero degli incidenti");

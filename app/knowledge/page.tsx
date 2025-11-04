@@ -3,18 +3,19 @@ import { Knowledge } from "@/app/types/knowledge";
 import Link from "next/link";
 import { Button } from "../components/ui/button";
 
+const auth = Buffer.from(
+  `${process.env.SN_USER}:${process.env.SN_PASS}`
+).toString("base64");
+
 async function getKnowledge(): Promise<Knowledge[]> {
-  const res = await fetch(
-    "https://dev313524.service-now.com/api/now/table/kb_knowledge",
-    {
-      method: "GET",
-      headers: {
-        Authorization: `Basic ${process.env.SN_AUTH}`,
-        "Content-Type": "application/json",
-      },
-      cache: "no-store",
-    }
-  );
+  const res = await fetch(`${process.env.SN_URL}/api/now/table/kb_knowledge`, {
+    method: "GET",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
 
   if (!res.ok) {
     throw new Error("Errore nel recupero degli incidenti");
